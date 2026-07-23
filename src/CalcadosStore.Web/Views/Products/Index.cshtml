@@ -1,0 +1,111 @@
+@model CalcadosStore.Application.Common.PagedResult<ProductListItemDto>
+@{
+    ViewData["Title"] = "Catálogo";
+    var categories = ViewBag.Categories as IReadOnlyList<Category> ?? new List<Category>();
+    var brands = ViewBag.Brands as IReadOnlyList<Brand> ?? new List<Brand>();
+    var filter = ViewBag.Filter as ProductFilter ?? new ProductFilter();
+}
+
+<div class="container py-4">
+    <div class="row">
+        <aside class="col-lg-3 mb-4">
+            <div class="filter-sidebar card p-3">
+                <h5>Filtrar</h5>
+                <form method="get" asp-controller="Products" asp-action="Index">
+                    <input type="hidden" name="SearchTerm" value="@filter.SearchTerm" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Categoria</label>
+                        <select name="CategoryId" class="form-select" onchange="this.form.submit()">
+                            <option value="">Todas</option>
+                            @foreach (var c in categories)
+                            {
+                                <option value="@c.Id" selected="@(filter.CategoryId == c.Id)">@c.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Marca</label>
+                        <select name="BrandId" class="form-select" onchange="this.form.submit()">
+                            <option value="">Todas</option>
+                            @foreach (var b in brands)
+                            {
+                                <option value="@b.Id" selected="@(filter.BrandId == b.Id)">@b.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Numeração</label>
+                        <input type="text" name="Size" class="form-control" value="@filter.Size" placeholder="Ex: 40" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Faixa de preço</label>
+                        <div class="d-flex gap-2">
+                            <input type="number" name="MinPrice" class="form-control" value="@filter.MinPrice" placeholder="Mín">
+                            <input type="number" name="MaxPrice" class="form-control" value="@filter.MaxPrice" placeholder="Máx">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ordenar por</label>
+                        <select name="SortBy" class="form-select" onchange="this.form.submit()">
+                            <option value="relevance" selected="@(filter.SortBy == "relevance")">Relevância</option>
+                            <option value="newest" selected="@(filter.SortBy == "newest")">Mais recentes</option>
+                            <option value="price_asc" selected="@(filter.SortBy == "price_asc")">Menor preço</option>
+                            <option value="price_desc" selected="@(filter.SortBy == "price_desc")">Maior preço</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Aplicar filtros</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="h4 mb-0">Catálogo</h1>
+                <span class="text-muted">@Model.TotalCount produto(s) encontrado(s)</span>
+            </div>
+
+            <div class="row g-4">
+                @foreach (var product in Model.Items)
+                {
+                    <div class="col-6 col-md-4">
+                        <partial name="_ProductCard" model="product" />
+                    </div>
+                }
+            </div>
+
+            @if (!Model.Items.Any())
+            {
+                <p class="text-muted mt-4">Nenhum produto encontrado com os filtros selecionados.</p>
+            }
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        @for (var i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                                <a class="page-link"
+                                   asp-controller="Products" asp-action="Index"
+                                   asp-route-SearchTerm="@filter.SearchTerm"
+                                   asp-route-CategoryId="@filter.CategoryId"
+                                   asp-route-BrandId="@filter.BrandId"
+                                   asp-route-Size="@filter.Size"
+                                   asp-route-MinPrice="@filter.MinPrice"
+                                   asp-route-MaxPrice="@filter.MaxPrice"
+                                   asp-route-SortBy="@filter.SortBy"
+                                   asp-route-PageNumber="@i">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="h3 mb-4">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">Produtos</h6>
+            <h3>@ViewBag.TotalProducts</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">Pedidos</h6>
+            <h3>@ViewBag.TotalOrders</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">Faturamento</h6>
+            <h3>R$ @(((decimal)ViewBag.RevenueTotal).ToString("N2"))</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6 class="text-muted">Mensagens pendentes</h6>
+            <h3>@ViewBag.PendingMessages</h3>
+        </div>
+    </div>
+</div>
+
+<h5>Últimos pedidos</h5>
+<table class="table bg-white">
+    <thead><tr><th>Pedido</th><th>Data</th><th>Status</th><th>Total</th></tr></thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td><a asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">@order.OrderNumber</a></td>
+                <td>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@order.Status</td>
+                <td>R$ @order.Total.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

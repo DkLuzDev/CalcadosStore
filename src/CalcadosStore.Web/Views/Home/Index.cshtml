@@ -1,0 +1,29 @@
+@model IReadOnlyList<ProductListItemDto>
+@{
+    ViewData["Title"] = "Início";
+}
+
+<section class="bg-primary bg-gradient text-white py-5 mb-5">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">As melhores marcas de tênis e calçados</h1>
+        <p class="lead">Qualidade, conforto e estilo com entrega para todo o Brasil.</p>
+        <a class="btn btn-light btn-lg mt-2" asp-controller="Products" asp-action="Index">Ver catálogo completo</a>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="mb-4">Novidades</h2>
+    <div class="row g-4">
+        @foreach (var product in Model)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <partial name="_ProductCard" model="product" />
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Nenhum produto cadastrado ainda. Acesse a área administrativa para começar a cadastrar o catálogo.</p>
+    }
+</div>

@@ -1,0 +1,39 @@
+@model IReadOnlyList<Order>
+@{
+    ViewData["Title"] = "Meus Pedidos";
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4">Meus Pedidos</h1>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Você ainda não fez nenhum pedido.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.OrderNumber</td>
+                            <td>@order.CreatedAt.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge bg-info text-dark">@order.Status</span></td>
+                            <td>R$ @order.Total.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

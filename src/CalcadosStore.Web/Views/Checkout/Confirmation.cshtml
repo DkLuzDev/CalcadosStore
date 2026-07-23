@@ -1,0 +1,13 @@
+@model Order
+@{
+    ViewData["Title"] = "Pedido Confirmado";
+}
+
+<div class="container py-5 text-center">
+    <i class="bi bi-check-circle-fill text-success" style="font-size:4rem;"></i>
+    <h1 class="mt-3">Pedido realizado com sucesso!</h1>
+    <p class="lead">Número do pedido: <strong>@Model.OrderNumber</strong></p>
+    <p>Total: <strong>R$ @Model.Total.ToString("N2")</strong> · Status: @Model.Status</p>
+    <a class="btn btn-primary mt-3" asp-controller="Products" asp-action="Index">Continuar comprando</a>
+    <a class="btn btn-outline-secondary mt-3" asp-controller="Account" asp-action="MyOrders">Ver meus pedidos</a>
+</div>

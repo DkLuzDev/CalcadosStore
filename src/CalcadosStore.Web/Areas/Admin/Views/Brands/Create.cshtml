@@ -1,0 +1,22 @@
+@model Brand
+@{
+    ViewData["Title"] = "Nova Marca";
+}
+
+<h1 class="h3 mb-4">Nova Marca</h1>
+
+<div class="card p-4" style="max-width:480px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Slug</label>
+            <input asp-for="Slug" class="form-control" placeholder="ex: nike" />
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

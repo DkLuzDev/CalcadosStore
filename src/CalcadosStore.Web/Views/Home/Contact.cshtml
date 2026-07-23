@@ -1,0 +1,56 @@
+@model ContactViewModel
+@{
+    ViewData["Title"] = "Contato";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-7">
+            <h1>Fale Conosco</h1>
+            <p class="text-muted">Preencha o formulário abaixo ou fale com a gente pelo WhatsApp.</p>
+
+            <form asp-controller="Home" asp-action="Contact" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Subject" class="form-label"></label>
+                    <input asp-for="Subject" class="form-control" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Message" class="form-label"></label>
+                    <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="card p-4">
+                <h5>Outros canais</h5>
+                <p><i class="bi bi-whatsapp text-success"></i> Fale pelo WhatsApp usando o botão flutuante no canto da tela.</p>
+                <p><i class="bi bi-envelope"></i> E-mail de suporte disponível no rodapé do site.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,57 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = "Novo Produto";
+}
+
+<h1 class="h3 mb-4">Novo Produto</h1>
+
+<div class="card p-4" style="max-width:720px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input asp-for="Product.Name" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Slug (URL amigável)</label>
+            <input asp-for="Product.Slug" class="form-control" placeholder="ex: tenis-runner-pro" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">SKU</label>
+            <input asp-for="Product.Sku" class="form-control" />
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Marca</label>
+                <select asp-for="Product.BrandId" class="form-select" asp-items="@(new SelectList(Model.Brands, "Id", "Name"))">
+                    <option value="">Selecione</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Categoria</label>
+                <select asp-for="Product.CategoryId" class="form-select" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+                    <option value="">Selecione</option>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Preço base (R$)</label>
+            <input asp-for="Product.Price" class="form-control" type="number" step="0.01" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descrição curta</label>
+            <input asp-for="Product.ShortDescription" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descrição completa</label>
+            <textarea asp-for="Product.Description" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Product.IsActive" class="form-check-input" />
+            <label class="form-check-label">Ativo (visível na loja)</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar e continuar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

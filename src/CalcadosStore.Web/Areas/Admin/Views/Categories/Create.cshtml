@@ -1,0 +1,29 @@
+@model Category
+@{
+    ViewData["Title"] = "Nova Categoria";
+    var categories = ViewBag.Categories as IReadOnlyList<Category> ?? new List<Category>();
+}
+
+<h1 class="h3 mb-4">Nova Categoria</h1>
+
+<div class="card p-4" style="max-width:520px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Slug</label>
+            <input asp-for="Slug" class="form-control" placeholder="ex: tenis" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Categoria pai (opcional)</label>
+            <select asp-for="ParentCategoryId" class="form-select" asp-items="@(new SelectList(categories, "Id", "Name"))">
+                <option value="">Nenhuma</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

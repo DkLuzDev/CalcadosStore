@@ -1,0 +1,69 @@
+@model CartDto
+@{
+    ViewData["Title"] = "Meu Carrinho";
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4">Meu Carrinho</h1>
+
+    @if (!Model.Items.Any())
+    {
+        <p class="text-muted">Seu carrinho está vazio.</p>
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Ver catálogo</a>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Tamanho/Cor</th>
+                        <th>Preço</th>
+                        <th style="width:140px;">Quantidade</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="d-flex align-items-center gap-2">
+                                <img src="@(item.ImageUrl ?? "/images/placeholder-product.svg")" style="width:56px;height:56px;object-fit:cover;" class="rounded" />
+                                @item.ProductName
+                            </td>
+                            <td>@item.Size / @item.Color</td>
+                            <td>R$ @item.UnitPrice.ToString("N2")</td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="d-flex">
+                                    <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                    <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control form-control-sm" style="width:70px;" />
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary ms-1">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                    </button>
+                                </form>
+                            </td>
+                            <td>R$ @item.LineTotal.ToString("N2")</td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="Remove" method="post">
+                                    <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <div class="text-end">
+                <h4>Total: R$ @Model.Total.ToString("N2")</h4>
+                <a class="btn btn-primary btn-lg mt-2" asp-controller="Checkout" asp-action="Index">
+                    Finalizar compra <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    }
+</div>

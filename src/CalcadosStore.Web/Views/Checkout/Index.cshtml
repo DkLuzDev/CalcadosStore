@@ -1,0 +1,124 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Finalizar Compra";
+}
+
+<div class="container py-4">
+    <h1 class="h3 mb-4">Finalizar Compra</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card p-4 mb-4">
+                <h5>Endereço de entrega</h5>
+                <form asp-controller="Checkout" asp-action="CalculateShipping" method="post" id="addressForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ZipCode" class="form-label"></label>
+                            <input asp-for="ZipCode" class="form-control" />
+                        </div>
+                        <div class="col-md-8 mb-3">
+                            <label asp-for="Street" class="form-label"></label>
+                            <input asp-for="Street" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label asp-for="Number" class="form-label"></label>
+                            <input asp-for="Number" class="form-control" />
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label asp-for="Complement" class="form-label"></label>
+                            <input asp-for="Complement" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="District" class="form-label"></label>
+                            <input asp-for="District" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label asp-for="City" class="form-label"></label>
+                            <input asp-for="City" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="State" class="form-label"></label>
+                            <input asp-for="State" class="form-control" maxlength="2" />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary">Calcular frete</button>
+                </form>
+            </div>
+
+            @if (Model.ShippingOptions.Any())
+            {
+                <form asp-controller="Checkout" asp-action="PlaceOrder" method="post">
+                    <input type="hidden" asp-for="ZipCode" />
+                    <input type="hidden" asp-for="Street" />
+                    <input type="hidden" asp-for="Number" />
+                    <input type="hidden" asp-for="Complement" />
+                    <input type="hidden" asp-for="District" />
+                    <input type="hidden" asp-for="City" />
+                    <input type="hidden" asp-for="State" />
+
+                    <div class="card p-4 mb-4">
+                        <h5>Frete</h5>
+                        @foreach (var option in Model.ShippingOptions)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="SelectedShippingMethod" id="ship_@option.Method" value="@option.Method" />
+                                <label class="form-check-label" for="ship_@option.Method">
+                                    @option.Method - R$ @option.Cost.ToString("N2") (até @option.EstimatedDays dias úteis)
+                                </label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>Forma de pagamento</h5>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="PaymentMethod" id="pay_pix" value="Pix" checked />
+                            <label class="form-check-label" for="pay_pix">Pix</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="PaymentMethod" id="pay_cartao" value="CartaoCredito" />
+                            <label class="form-check-label" for="pay_cartao">Cartão de crédito</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="PaymentMethod" id="pay_boleto" value="Boleto" />
+                            <label class="form-check-label" for="pay_boleto">Boleto bancário</label>
+                        </div>
+                        <small class="text-muted mt-2">
+                            Pagamento processado em modo de desenvolvimento (gateway real a ser integrado - veja README).
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Confirmar pedido</button>
+                </form>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card p-4">
+                <h5>Resumo do pedido</h5>
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@item.ProductName (@item.Size/@item.Color) x@item.Quantity</span>
+                            <span>R$ @item.LineTotal.ToString("N2")</span>
+                        </li>
+                    }
+                </ul>
+                <div class="d-flex justify-content-between mt-3">
+                    <strong>Total</strong>
+                    <strong>R$ @Model.Cart.Total.ToString("N2")</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
